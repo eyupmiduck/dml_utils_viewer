@@ -14,6 +14,11 @@ updates:
       - dependencies
     commit-message:
       prefix: deps
+    # Wait a week before offering a new release, so a compromised or quickly
+    # yanked upstream version is more likely to be caught by the ecosystem
+    # before it reaches CI. Security updates are not delayed.
+    cooldown:
+      default-days: 7
     groups:
       npm-minor-patch:
         patterns:
@@ -32,6 +37,11 @@ updates:
       - dependencies
     commit-message:
       prefix: deps
+    # Wait a week before offering a new release, so a compromised or quickly
+    # yanked upstream version is more likely to be caught by the ecosystem
+    # before it reaches CI. Security updates are not delayed.
+    cooldown:
+      default-days: 7
     groups:
       github-actions-minor-patch:
         patterns:
