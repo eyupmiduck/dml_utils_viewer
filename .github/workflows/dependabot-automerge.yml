@@ -9,7 +9,10 @@ name: Dependabot auto-merge
 # Dependabot's `pull_request` runs lack. The shared workflow never checks out
 # or executes the pull request's code; the job-level `if` below additionally
 # ensures the write-token run does not even start for a non-Dependabot PR.
-on: pull_request_target
+# GitHub blocks pull_request_target by default for affected public
+# repositories since 2026-12-02; allow it explicitly in the repository's
+# Actions event policy.
+on: pull_request_target # zizmor: ignore[dangerous-triggers] no PR code is executed
 
 concurrency:
   group: dependabot-automerge-${{ github.event.pull_request.number }}
